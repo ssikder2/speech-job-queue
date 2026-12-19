@@ -1,0 +1,128 @@
+/* Clipline: calm ink-and-paper look, system fonts only. */
+:root {
+  --ink: #1d2433;
+  --muted: #5d6677;
+  --paper: #f6f4ef;
+  --card: #ffffff;
+  --line: #e2ded5;
+  --accent: #2f6f6a;
+  --queued: #c9cfdb;
+  --running: #3b7dd8;
+  --retrying: #e0a53a;
+  --done: #3f9d6b;
+  --failed: #c8513f;
+  --cached: #8a5cc2;
+  --radius: 10px;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); line-height: 1.45; }
+h1, h2 { margin: 0; }
+h2 { font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 18px 0 8px; }
+a { color: var(--accent); }
+
+.site-header { padding: 22px 24px 8px; max-width: 1280px; margin: 0 auto; }
+.brand { display: flex; gap: 14px; align-items: center; }
+.brand-mark { font-size: 1.4rem; color: var(--accent); letter-spacing: -2px; }
+.brand h1 { font-size: 1.7rem; letter-spacing: -0.02em; }
+.tagline { margin: 2px 0 0; color: var(--muted); max-width: 60ch; }
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 20px;
+  padding: 16px 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.content { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 4px 16px 16px; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+.controls { align-self: start; position: sticky; top: 12px; }
+.hint { margin: 0 0 10px; color: var(--muted); font-size: 0.85rem; }
+
+/* Form controls */
+.button-row { display: flex; gap: 8px; }
+button {
+  font: inherit; padding: 7px 12px; border-radius: 8px; cursor: pointer;
+  border: 1px solid var(--line); background: #fbfaf7; color: var(--ink);
+}
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+button.wide { width: 100%; margin-top: 4px; }
+.field { display: block; font-size: 0.88rem; margin-bottom: 10px; }
+.field input, .field select, .field textarea {
+  display: block; width: 100%; margin-top: 4px; font: inherit; padding: 6px 8px;
+  border: 1px solid var(--line); border-radius: 6px; background: #fff; color: var(--ink);
+}
+.field.inline { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.field.inline input { width: 70px; margin: 0; }
+.field input[type="range"] { padding: 0; accent-color: var(--accent); }
+.check { display: flex; gap: 8px; align-items: center; font-size: 0.88rem; margin-bottom: 8px; }
+
+/* Stats cards */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+.stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
+.stat .value { font-size: 1.35rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+.stat .label { font-size: 0.78rem; color: var(--muted); }
+.stat.good .value { color: var(--done); }
+.stat.bad .value { color: var(--failed); }
+
+/* Plan lanes: one box per plan with its slots */
+.lanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+.lane { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 10px 12px; }
+.lane-title { display: flex; justify-content: space-between; font-weight: 600; }
+.lane-sub { font-size: 0.8rem; color: var(--muted); }
+.slots { display: flex; gap: 6px; margin: 8px 0 4px; flex-wrap: wrap; }
+.slot {
+  min-width: 44px; padding: 3px 6px; border-radius: 6px; font-size: 0.78rem; text-align: center;
+  border: 1px dashed var(--line); color: var(--muted);
+}
+.slot.busy { border-style: solid; border-color: var(--running); background: #e8f0fb; color: var(--ink); }
+
+/* Jobs table */
+.table-wrap { overflow-x: auto; }
+table.jobs { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.jobs th { text-align: left; font-weight: 600; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.jobs td { padding: 6px 8px; border-bottom: 1px solid #f0ede6; white-space: nowrap; }
+.jobs tbody tr { cursor: pointer; }
+.jobs tbody tr:hover { background: #f8f6f1; }
+.jobs tbody tr.selected { background: #eaf3f1; }
+.jobs td.text { max-width: 240px; overflow: hidden; text-overflow: ellipsis; }
+.num { font-variant-numeric: tabular-nums; text-align: right; }
+
+.badge { display: inline-block; padding: 1px 8px; border-radius: 99px; font-size: 0.76rem; color: #fff; }
+.badge.s-queued { color: var(--ink); }
+
+.timeline { display: flex; gap: 2px; }
+.cell { display: inline-block; width: 9px; height: 14px; border-radius: 2px; background: transparent; }
+.s-queued { background: var(--queued); }
+.s-running { background: var(--running); }
+.s-retrying { background: var(--retrying); }
+.s-done { background: var(--done); }
+.s-failed { background: var(--failed); }
+.s-cached { background: var(--cached); }
+
+.legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.78rem; color: var(--muted); }
+.legend span { display: flex; align-items: center; gap: 4px; }
+
+/* Detail and log */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.log { margin: 0; padding-left: 0; list-style: none; font-size: 0.84rem; max-height: 300px; overflow-y: auto; }
+.log li { padding: 4px 0; border-bottom: 1px solid #f0ede6; }
+.log .tick { display: inline-block; min-width: 42px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.detail-meta { font-size: 0.86rem; color: var(--muted); margin: 0 0 8px; }
+.detail-text { background: #f8f6f1; border-radius: 6px; padding: 8px 10px; margin: 0 0 10px; }
+
+.site-footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 20px 16px 32px; }
+.site-footer p { margin: 4px 0; }
+
+/* Phones and small tablets */
+@media (max-width: 860px) {
+  .layout { grid-template-columns: 1fr; padding: 12px; }
+  .controls { position: static; }
+  .two-col { grid-template-columns: 1fr; }
+  .site-header { padding: 18px 12px 4px; }
+}

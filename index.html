@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clipline: a speech job queue simulator</title>
+  <meta name="description" content="Interactive simulator of a text-to-speech job queue: per-plan scheduling, retries with idempotent billing, and a dedupe cache.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">▮▯▮</span>
+      <div>
+        <h1>Clipline</h1>
+        <p class="tagline">Step through the queue behind a text-to-speech API and see why each job ran, waited, failed or came from the cache.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel controls">
+      <h2>Playback</h2>
+      <div class="button-row">
+        <button id="play-button" class="primary">Pause</button>
+        <button id="step-button">Step</button>
+        <button id="reset-button">Reset</button>
+      </div>
+      <label class="field">Speed
+        <select id="speed-select">
+          <option value="1000">Slow (1 tick/s)</option>
+          <option value="500" selected>Normal</option>
+          <option value="200">Fast</option>
+        </select>
+      </label>
+      <label class="field">Seed (same seed = same failures)
+        <input id="seed-input" type="number" value="42" min="1">
+      </label>
+
+      <h2>Capacity per plan</h2>
+      <label class="field inline">Free slots <input id="slots-free" type="number" min="1" max="8" value="1"></label>
+      <label class="field inline">Creator slots <input id="slots-creator" type="number" min="1" max="8" value="2"></label>
+      <label class="field inline">Enterprise slots <input id="slots-enterprise" type="number" min="1" max="8" value="4"></label>
+
+      <h2>Failures and safety</h2>
+      <label class="field">Model failure rate: <strong id="failure-label">15%</strong>
+        <input id="failure-input" type="range" min="0" max="60" step="5" value="15">
+      </label>
+      <label class="check"><input id="idempotency-input" type="checkbox" checked> Idempotency keys on charges</label>
+      <label class="check"><input id="cache-input" type="checkbox" checked> Dedupe cache (text + voice)</label>
+
+      <h2>Submit a request</h2>
+      <form id="request-form">
+        <label class="field">Account <select id="account-select"></select></label>
+        <label class="field">Voice <select id="voice-select"></select></label>
+        <label class="field">Text
+          <textarea id="text-input" rows="3" maxlength="200" required>Thanks for calling Harborline. This call may be recorded.</textarea>
+        </label>
+        <button type="submit" class="primary wide">Add to queue</button>
+      </form>
+    </aside>
+
+    <section class="content">
+      <div class="stats" id="stats"></div>
+      <div class="lanes" id="lanes"></div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Jobs</h2>
+          <div class="legend">
+            <span><i class="cell s-queued"></i>queued</span>
+            <span><i class="cell s-running"></i>running</span>
+            <span><i class="cell s-retrying"></i>backoff</span>
+            <span><i class="cell s-done"></i>done</span>
+            <span><i class="cell s-failed"></i>failed</span>
+            <span><i class="cell s-cached"></i>cache hit</span>
+          </div>
+        </div>
+        <p class="hint">Click a job to see why it ran, waited, failed or was served from the cache.</p>
+        <div class="table-wrap">
+          <table class="jobs">
+            <thead><tr><th>Job</th><th>Account</th><th>Voice</th><th>Text</th><th>Status</th><th>Tries</th><th>Credits</th><th>Timeline</th></tr></thead>
+            <tbody id="jobs-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel" id="job-detail"></div>
+        <div class="panel">
+          <h2>Event log</h2>
+          <ol class="log" id="event-log"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Inspired by problems in voice-generation APIs. All accounts, voices and scripts are made up.</p>
+    <p><a href="https://github.com/ssikder2/speech-job-queue">Built by Shams Sikder with Claude Code</a></p>
+  </footer>
+
+  <script src="data/sample-data.js"></script>
+  <script src="js/random.js"></script>
+  <script src="js/cache.js"></script>
+  <script src="js/ledger.js"></script>
+  <script src="js/simulation.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
